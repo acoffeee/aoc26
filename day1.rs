@@ -1998,19 +1998,31 @@ fn main() {
 261
 303
 303";
-    let min = 0;
-    let nums_to_mult = [0;3];
+    let mut top_nums = [0;3];
     let mut arr = [0; 1000];
     for num_raw in data.split("\n") {
-        let num = num_raw.parse();
+        let num: usize = num_raw.parse().unwrap_or(0);
         arr[num] += 1;
         //if the number appears more than the smallest appareance number
-        if arr[num] > min {
-            if !nums_to_mult.contains(num) {
-                
+        if arr[num] > arr[top_nums[0]] {
+            if top_nums.contains(&num) { continue; }
+            if arr[num] > arr[top_nums[1]] {
+                if arr[num] > arr[top_nums[2]] {
+                    top_nums[0] = top_nums[1];
+                    top_nums[1] = top_nums[2];
+                    top_nums[2] = num;
+                    continue;
+                }
+                top_nums[0] = top_nums[1];
+                top_nums[1] = num;
+                continue;
             }
+            top_nums[0] = num;
             
         }
     }
+    print!("{} \n", top_nums[0] * top_nums[1] * top_nums[2]);
+    print!("{} {} {} \n", top_nums[0], top_nums[1], top_nums[2]);
+    print!("{} {} {}", arr[top_nums[0]], arr[top_nums[1]], arr[top_nums[2]]);
     
 }

@@ -2,8 +2,7 @@
 
 fn main() {
     println!("Hello, world!");
-    let data = "
-476
+    let data = "476
 571
 542
 481

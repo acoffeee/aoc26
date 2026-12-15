@@ -1,0 +1,20 @@
+fn main() {
+    let data = "#.#.#
+.....
+#.#.#
+.....
+#.#.#";
+    let grid: Vec<Vec<char>> = input
+    .lines()
+    .map(|line| line.chars().collect())
+    .collect();
+    for row in grid {
+        for col in row {
+            if col == '.' { continue; }
+            //we propogate right then check if there is a square, if there is then we check that distance down and so on.
+            for col2 in row {
+                if 
+            }
+        }
+    }
+}

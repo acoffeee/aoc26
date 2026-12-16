@@ -4,17 +4,21 @@ fn main() {
 #.#.#
 .....
 #.#.#";
-    let grid: Vec<Vec<char>> = input
-    .lines()
-    .map(|line| line.chars().collect())
-    .collect();
-    for row in grid {
-        for col in row {
-            if col == '.' { continue; }
-            //we propogate right then check if there is a square, if there is then we check that distance down and so on.
-            for col2 in row {
-                if 
-            }
+    let grid Vec<Vec<i32>> = Vec::new();
+    let temp: Vec<i32> = Vec::new();
+    let dot_count = 0;
+    for char in data.chars() {
+        if char == "." {
+            dot_count +=1;
+            continue;
+        }
+        if char == "#" {
+            temp.push(dot_count = 0);
+            continue;
+        }
+        if char == "\n" {
+            grid.push(temp: Vec)
         }
     }
+    println!("{}", total);
 }

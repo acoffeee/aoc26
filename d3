@@ -1,29 +1,31 @@
-n main() {
+fn main() {
     let data = "#.#.#
 .....
 #.#.#
 .....
 #.#.#";
-    let grid: Vec<Vec<char>> = input
+    let grid: Vec<Vec<char>> = data
     .lines()
     .map(|line| line.chars().collect())
     .collect();
-
+    let mut total = 0;
     for i in 0..grid.len() {
-        let temp: Vec<usize> = Vec::new();
-        //take note of the indexes of all the corners in a row
-        for j in row {
-            if col == '.' { continue; }
-            temp.push(j);
+        let mut temp: Vec<usize> = Vec::new();
+        //take noe of the indexes of all the corners in a row
+        
+        for (f, j) in grid[i].iter().enumerate() {
+            if *j == '.' { continue; }
+            temp.push(f);
         }
-
-        for (r, &left_corner_idx) in items.iter().enumerate() {
-            for &right_corener_idx in &items[r..] {
-                let distance = right_corener_idx - left_corner_idx;
-                if grid[i + distance][left_corner_idx] == '#' && grid[i + distance][right_corener_idx] == '#' {
-                    
+        for (r, &left_corner_idx) in temp.iter().enumerate() {
+            for &right_corener_idx in &temp[r..] {
+                let distance = right_corener_idx - left_corner_idx +i;
+                if distance >= grid.len() { continue; }
+                if grid[distance][left_corner_idx] == '#' && grid[distance][right_corener_idx] == '#' {
+                    total += 1;
                 }
             }
-}
+        }
     }
+    println!("{}", total);
 }
